@@ -1,68 +1,109 @@
 # Financially
 
-App Android nativo de controle financeiro pessoal. Mostra os lançamentos do mês, o saldo real (considerando só o que já foi pago) e o andamento de compras parceladas.
+App Android nativo de controle financeiro pessoal, feito em **Jetpack Compose**. Mostra os lançamentos (receitas e despesas), o saldo real (considerando só o que já foi pago), permite cadastrar novos lançamentos, marcar como pago, excluir e acompanhar compras parceladas. Os dados ficam salvos no aparelho em um arquivo JSON.
 
 ## Funcionalidades
 
-- Lista de receitas e despesas do mês, com filtro por tipo
-- Marcar um lançamento como pago com um toque, com atualização imediata dos totais
-- Tela de detalhe com valor, categoria, conta, situação e parcela atual
-## Como rodar
+- **Lista** de lançamentos (`LazyColumn`) com filtro Todos / Receitas / Despesas e totais de entradas, saídas e saldo
+- Marcar um lançamento como pago com um toque, com os totais atualizados na hora
+- **Detalhe** do lançamento: conta, data, situação, observação, parcelamento com barra de progresso, alternar situação e excluir (com confirmação)
+- **Novo lançamento**: formulário com validação, categorias e contas em `LazyRow`, parcelamento e observação opcionais
+- Opção **Restaurar dados de exemplo** no menu (⋮) da tela inicial
+- Feedback para cada estado das operações assíncronas: carregando, erro (com "Tentar novamente"), lista vazia, salvando/excluindo e sucesso
 
-**Requisitos**
+## Pré-requisitos
 
-- Android Studio Ladybug ou mais recente
-- Android SDK 37 (instalado pelo SDK Manager)
-- JDK 11+ (o JBR do Android Studio já atende)
+- Android Studio recente, com suporte a AGP 9.3 (o projeto usa Gradle 9.5, baixado automaticamente pelo wrapper)
+- Android SDK Platform 37.1 (instale pelo SDK Manager)
+- JDK 17 ou superior (o JBR que vem com o Android Studio já atende)
 - Emulador ou aparelho com Android 8.0+ (API 26)
+- Internet na primeira sincronização, para o Gradle baixar as dependências
 
-**Passos**
+Não é preciso chave de API, senha nem nenhum arquivo de configuração extra (`secrets.properties` **não** é usado).
 
-1. Clone o repositório e abra a pasta no Android Studio (`File > Open`).
-2. Aguarde o Gradle sincronizar.
-3. Selecione um emulador ou aparelho e clique em **Run ▶**.
+## Como compilar e executar
 
+**Pelo Android Studio**
 
-Não é preciso chave de API nem configuração extra. Os dados ficam em `data/MockData.kt`.
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/Alexandreoliveira04/Financially.git
+   ```
+2. No Android Studio, abra a pasta do projeto (`File > Open`).
+3. Aguarde o Gradle sincronizar (o `local.properties` com o caminho do SDK é criado automaticamente).
+4. Selecione um emulador ou aparelho e clique em **Run ▶** (configuração `app`).
 
-## Tecnologias
+**Pela linha de comando**
 
-- Kotlin
-- AndroidX: Core KTX, AppCompat, Lifecycle, ConstraintLayout, RecyclerView
-- Material Components (tema Material 3 Dark)
-- JUnit e Espresso (testes padrão do template)
+```bash
+./gradlew assembleDebug          # Windows: gradlew.bat assembleDebug
+./gradlew installDebug           # instala no emulador/aparelho conectado
+```
 
+Na primeira execução o app carrega os lançamentos de exemplo de `app/src/main/assets/lancamentos_exemplo.json` e, a partir daí, passa a usar o arquivo salvo no armazenamento interno do app.
+
+### Como ver o estado de erro
+
+O erro aparece quando o arquivo salvo não pode ser lido. Para simular, com o app instalado em modo debug:
+
+```bash
+adb shell "run-as com.financially sh -c 'echo corrompido > files/lancamentos.json'"
+```
+
+Feche e abra o app: a tela de erro aparece com "Tentar novamente" e "Restaurar dados de exemplo".
+
+## Arquitetura
+
+Uma única `Activity` (`MainActivity`) que chama `setContent` e entrega a navegação ao **Navigation 3**. Cada tela segue o padrão **UI (Compose) → ViewModel → Repositório**:
+
+```
+Composable  --ações-->  ViewModel  --suspend-->  LancamentoRepository  --IO-->  lancamentos.json
+     ^                      |                            |
+     +---- StateFlow<UiState> <--- combine(...) <--- StateFlow<List<Lancamento>?>
+```
+
+- **Navigation 3**: as telas são chaves `@Serializable` (`RotaLista`, `RotaDetalhe(id)`, `RotaNovoLancamento`) numa pilha criada com `rememberNavBackStack`. Navegar = `pilha.add(...)`, voltar = `pilha.removeLastOrNull()`. O `NavDisplay` usa os decorators de estado salvo e de `ViewModelStore`, então cada tela tem seus próprios ViewModels, descartados quando ela sai da pilha.
+- **ViewModel**: cada tela tem o seu (`ListaViewModel`, `DetalheViewModel`, `NovoLancamentoViewModel`). O estado é exposto como `StateFlow` de uma `sealed interface` (`Carregando`, `Erro`, `Sucesso`...) e lido na UI com `collectAsStateWithLifecycle()`. Mensagens de uso único (snackbar, voltar após salvar) vão por um `Channel`.
+- **Coroutines**: o repositório faz leitura e escrita do arquivo com funções `suspend` em `Dispatchers.IO`, protegidas por um `Mutex`. Os ViewModels chamam essas funções em `viewModelScope.launch`. Há uma pequena latência artificial (`delay`) para que os estados de carregamento sejam visíveis.
+- **kotlinx.serialization**: `Lancamento` e `ArquivoLancamentos` são `@Serializable`; datas usam um `KSerializer` próprio (`LocalDateSerializer`, formato ISO). O mesmo plugin serializa as chaves de navegação.
+- **Valores opcionais**: `observacao: String?`, `parcelaAtual: Int?` e `totalParcelas: Int?` no modelo; conversão segura de texto com `toIntOrNull()`/`converterValor()`; ids de categoria/conta desconhecidos resolvidos com `?:` para um valor padrão; erros de formulário como `Int?`.
+- **Dados sensíveis**: o app não usa chaves nem senhas. Os logs registram apenas o tipo da exceção (ex.: `SerializationException`), nunca a mensagem, porque ela pode conter trechos do JSON com dados financeiros do usuário.
 
 ## Estrutura do projeto
 
 ```
 app/src/main/java/com/financially/
-├── MainActivity.kt              # Hospeda o LancamentosFragment num FragmentContainerView
+├── MainActivity.kt                 # Única Activity: setContent + tema + navegação
+├── FinanciallyApp.kt               # Application: cria o repositório (DI manual)
+├── navegacao/
+│   ├── Rotas.kt                    # Chaves de navegação (@Serializable NavKey)
+│   └── FinanciallyNavegacao.kt     # NavDisplay, back stack e entryProvider
 ├── data/
-│   ├── Lancamento.kt             # Modelos imutáveis (data class): Lancamento, Categoria, Conta, TipoLancamento
-│   └── MockData.kt               # 13 lançamentos simulados de setembro/2026
+│   ├── Lancamento.kt               # Modelos @Serializable
+│   ├── LocalDateSerializer.kt      # KSerializer para LocalDate
+│   ├── Catalogo.kt                 # Categorias e contas disponíveis
+│   └── LancamentoRepository.kt     # Leitura/escrita do JSON com coroutines
 ├── ui/
-│   ├── lancamentos/
-│   │   ├── LancamentosFragment.kt  # Tela 1: lista, filtros, totais do cabeçalho
-│   │   └── LancamentoAdapter.kt    # ListAdapter + DiffUtil, bind dos itens
-│   └── detalhe/
-│       └── DetalheActivity.kt      # Tela 2: detalhe do lançamento, recebido via Intent
+│   ├── theme/Tema.kt               # Cores, fontes e MaterialTheme
+│   ├── componentes/Componentes.kt  # Cabeçalho, estados de carregando/erro, ícone de categoria...
+│   ├── lista/                      # Tela 1: ListaScreen + ListaViewModel
+│   ├── detalhe/                    # Tela 2: DetalheScreen + DetalheViewModel
+│   └── novo/                       # Tela 3: NovoLancamentoScreen + NovoLancamentoViewModel
 └── util/
-    └── Formatadores.kt           # Formatação de moeda (pt-BR) e data
+    ├── Formatadores.kt             # Moeda (pt-BR), data e conversão de valor digitado
+    └── Erros.kt                    # Exceção -> mensagem amigável
 
-app/src/main/res/
-├── layout/                       # XMLs das telas e componentes reutilizáveis
-│   ├── activity_main.xml
-│   ├── fragment_lancamentos.xml
-│   ├── item_lancamento.xml
-│   ├── activity_detalhe.xml
-│   ├── view_pilula.xml           # Componente reutilizável, inflado programaticamente
-│   └── view_linha_chave_valor.xml
-├── values/                       # colors.xml, dimens.xml, styles.xml (tokens do design system)
-├── drawable/                     # Formas (cards, bolinha de situação, pílulas, barra de progresso)
-├── drawable-nodpi/               # Ícones de categoria (Icons8), PNG recolorido em tempo de execução
-└── font/                         # Outfit e JetBrains Mono (Google Fonts), baixadas em .ttf
+app/src/main/assets/lancamentos_exemplo.json   # Dados iniciais
+app/src/main/res/                              # Strings, ícones, fontes (sem layouts XML)
 ```
+
+## Tecnologias
+
+- Kotlin 2.2 (Kotlin integrado do AGP 9) e Jetpack Compose (Material 3)
+- Navigation 3 (`navigation3-runtime`, `navigation3-ui`) e `lifecycle-viewmodel-navigation3`
+- Lifecycle ViewModel + `collectAsStateWithLifecycle`
+- Kotlin Coroutines e Flow
+- kotlinx.serialization (JSON)
 
 ## Referências
 
