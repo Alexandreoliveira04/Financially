@@ -1,30 +1,83 @@
 <resources>
     <string name="app_name">Financially</string>
 
-    <!-- Lançamentos -->
-    <string name="mes_referencia">SETEMBRO 2026</string>
-    <string name="desc_saldo_mes">Saldo do mês</string>
+    <string name="desc_voltar">Voltar</string>
+    <string name="desc_mais_opcoes">Mais opções</string>
+    <string name="desc_icone_categoria">Categoria: %1$s</string>
+    <string name="carregando">Carregando…</string>
+    <string name="acao_tentar_novamente">Tentar novamente</string>
+    <string name="acao_cancelar">Cancelar</string>
+    <string name="receita_label">Receita</string>
+    <string name="despesa_label">Despesa</string>
+
+    <string name="erro_titulo">Algo deu errado</string>
+    <string name="erro_dados_corrompidos">Os dados salvos estão em um formato inválido. Você pode tentar de novo ou restaurar os dados de exemplo.</string>
+    <string name="erro_leitura">Não foi possível acessar os dados do aparelho.</string>
+    <string name="erro_desconhecido">Ocorreu um erro inesperado.</string>
+    <string name="erro_salvar_alteracao">Não foi possível salvar a alteração. Tente de novo.</string>
+    <string name="erro_excluir">Não foi possível excluir o lançamento.</string>
+    <string name="erro_salvar_lancamento">Não foi possível salvar o lançamento. Tente de novo.</string>
+
+    <string name="carregando_lancamentos">Carregando lançamentos…</string>
+    <string name="acao_restaurar_exemplo">Restaurar dados de exemplo</string>
+    <string name="msg_dados_restaurados">Dados de exemplo restaurados</string>
+    <string name="desc_novo_lancamento">Novo lançamento</string>
+    <string name="rotulo_saldo">Saldo</string>
+    <string name="legenda_saldo">Considera apenas o que já foi pago</string>
     <string name="entradas">ENTRADAS</string>
     <string name="saidas">SAÍDAS</string>
     <string name="filtro_todos">Todos</string>
     <string name="filtro_receitas">Receitas</string>
     <string name="filtro_despesas">Despesas</string>
+    <string name="vazio_titulo">Nada por aqui</string>
+    <string name="vazio_sem_lancamentos">Você ainda não tem lançamentos. Toque em + para adicionar o primeiro.</string>
+    <string name="vazio_sem_receitas">Nenhuma receita cadastrada.</string>
+    <string name="vazio_sem_despesas">Nenhuma despesa cadastrada.</string>
+    <string name="desc_alternar_situacao">Alternar situação do pagamento</string>
     <string name="desc_situacao_pago">pago</string>
     <string name="desc_situacao_a_pagar">a pagar</string>
-    <string name="desc_icone_categoria">Categoria: %1$s</string>
 
-    <!-- Detalhe -->
-    <string name="desc_voltar">Voltar</string>
     <string name="titulo_detalhes">Detalhes</string>
     <string name="titulo_parcelamento">Parcelamento</string>
-    <string name="chave_conta">CONTA</string>
-    <string name="chave_data">DATA</string>
-    <string name="chave_situacao">SITUAÇÃO</string>
-    <string name="chave_observacao">OBSERVAÇÃO</string>
+    <string name="desc_excluir">Excluir lançamento</string>
+    <string name="excluindo">Excluindo lançamento…</string>
+    <string name="nao_encontrado">Este lançamento não existe mais.</string>
+    <string name="acao_voltar_lista">Voltar para a lista</string>
+    <string name="chave_conta">Conta</string>
+    <string name="chave_data">Data</string>
+    <string name="chave_situacao">Situação</string>
+    <string name="chave_observacao">Observação</string>
+    <string name="conta_desconhecida">Não informada</string>
     <string name="situacao_paga">Paga</string>
     <string name="situacao_a_pagar">A pagar</string>
     <string name="parcelas_pagas_formato">%1$d de %2$d pagas</string>
     <string name="pilula_parcela_formato">Parcela %1$d de %2$d</string>
-    <string name="receita_label">Receita</string>
-    <string name="despesa_label">Despesa</string>
+    <string name="acao_marcar_paga">Marcar como paga</string>
+    <string name="acao_marcar_a_pagar">Marcar como a pagar</string>
+    <string name="dialogo_excluir_titulo">Excluir lançamento?</string>
+    <string name="dialogo_excluir_texto">Esta ação não pode ser desfeita.</string>
+    <string name="acao_excluir">Excluir</string>
+
+    <string name="titulo_novo_lancamento">Novo lançamento</string>
+    <string name="campo_descricao">Descrição</string>
+    <string name="campo_valor">Valor</string>
+    <string name="campo_categoria">Categoria</string>
+    <string name="campo_conta">Conta</string>
+    <string name="campo_ja_pago">Já está pago</string>
+    <string name="campo_parcelado">Compra parcelada</string>
+    <string name="campo_parcela_atual">Parcela atual</string>
+    <string name="campo_total_parcelas">Total de parcelas</string>
+    <string name="campo_observacao">Observação (opcional)</string>
+    <string name="data_lancamento">Data: hoje, %1$s</string>
+    <string name="acao_salvar">Salvar lançamento</string>
+    <string name="salvando">Salvando…</string>
+    <string name="msg_lancamento_salvo">Lançamento salvo</string>
+    <string name="erro_campo_obrigatorio">Campo obrigatório</string>
+    <string name="erro_valor_invalido">Informe um valor válido, ex.: 49,90</string>
+    <string name="erro_valor_positivo">O valor precisa ser maior que zero</string>
+    <string name="erro_escolha_categoria">Escolha uma categoria</string>
+    <string name="erro_escolha_conta">Escolha uma conta</string>
+    <string name="erro_parcelas_obrigatorias">Informe a parcela atual e o total</string>
+    <string name="erro_parcelas_total">O total precisa ser de pelo menos 2 parcelas</string>
+    <string name="erro_parcelas_intervalo">A parcela atual deve estar entre 1 e o total</string>
 </resources>
