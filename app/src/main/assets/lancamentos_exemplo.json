@@ -1,0 +1,141 @@
+{
+  "versao": 1,
+  "lancamentos": [
+    {
+      "id": "l01",
+      "descricao": "Salário",
+      "valor": 5200.0,
+      "tipo": "RECEITA",
+      "data": "2026-09-05",
+      "categoriaId": "cat_salario",
+      "contaId": "conta_itau",
+      "pago": true
+    },
+    {
+      "id": "l02",
+      "descricao": "Recarga do bilhete",
+      "valor": 80.0,
+      "tipo": "DESPESA",
+      "data": "2026-09-06",
+      "categoriaId": "cat_transporte",
+      "contaId": "conta_carteira",
+      "pago": true
+    },
+    {
+      "id": "l03",
+      "descricao": "Mercado do mês",
+      "valor": 412.6,
+      "tipo": "DESPESA",
+      "data": "2026-09-08",
+      "categoriaId": "cat_mercado",
+      "contaId": "conta_itau",
+      "pago": true,
+      "observacao": "Compra grande do mês, incluindo produtos de limpeza"
+    },
+    {
+      "id": "l04",
+      "descricao": "Celular",
+      "valor": 109.9,
+      "tipo": "DESPESA",
+      "data": "2026-09-09",
+      "categoriaId": "cat_assinaturas",
+      "contaId": "conta_inter",
+      "pago": true,
+      "parcelaAtual": 3,
+      "totalParcelas": 12
+    },
+    {
+      "id": "l05",
+      "descricao": "Conta de energia",
+      "valor": 100.0,
+      "tipo": "DESPESA",
+      "data": "2026-09-10",
+      "categoriaId": "cat_moradia",
+      "contaId": "conta_itau",
+      "pago": false
+    },
+    {
+      "id": "l06",
+      "descricao": "Almoço",
+      "valor": 38.9,
+      "tipo": "DESPESA",
+      "data": "2026-09-13",
+      "categoriaId": "cat_alimentacao",
+      "contaId": "conta_nubank",
+      "pago": true
+    },
+    {
+      "id": "l07",
+      "descricao": "Notebook",
+      "valor": 198.0,
+      "tipo": "DESPESA",
+      "data": "2026-09-13",
+      "categoriaId": "cat_eletronicos",
+      "contaId": "conta_inter",
+      "pago": true,
+      "parcelaAtual": 3,
+      "totalParcelas": 6
+    },
+    {
+      "id": "l08",
+      "descricao": "Cinema",
+      "valor": 45.0,
+      "tipo": "DESPESA",
+      "data": "2026-09-14",
+      "categoriaId": "cat_lazer",
+      "contaId": "conta_nubank",
+      "pago": false
+    },
+    {
+      "id": "l09",
+      "descricao": "Freelance de design",
+      "valor": 850.0,
+      "tipo": "RECEITA",
+      "data": "2026-09-15",
+      "categoriaId": "cat_salario",
+      "contaId": "conta_nubank",
+      "pago": true
+    },
+    {
+      "id": "l10",
+      "descricao": "Assinatura de streaming",
+      "valor": 39.9,
+      "tipo": "DESPESA",
+      "data": "2026-09-16",
+      "categoriaId": "cat_assinaturas",
+      "contaId": "conta_inter",
+      "pago": true
+    },
+    {
+      "id": "l11",
+      "descricao": "Café",
+      "valor": 8.5,
+      "tipo": "DESPESA",
+      "data": "2026-09-17",
+      "categoriaId": "cat_alimentacao",
+      "contaId": "conta_carteira",
+      "pago": false
+    },
+    {
+      "id": "l12",
+      "descricao": "Aluguel",
+      "valor": 1350.0,
+      "tipo": "DESPESA",
+      "data": "2026-09-20",
+      "categoriaId": "cat_moradia",
+      "contaId": "conta_itau",
+      "pago": true,
+      "observacao": "Já inclui condomínio"
+    },
+    {
+      "id": "l13",
+      "descricao": "Uber",
+      "valor": 27.3,
+      "tipo": "DESPESA",
+      "data": "2026-09-22",
+      "categoriaId": "cat_transporte",
+      "contaId": "conta_nubank",
+      "pago": true
+    }
+  ]
+}

@@ -8,14 +8,26 @@ import java.util.Locale
 import kotlin.math.abs
 
 private val localePtBr: Locale = Locale.Builder().setLanguage("pt").setRegion("BR").build()
-private val formatoMoeda: NumberFormat = NumberFormat.getCurrencyInstance(localePtBr)
 private val formatoData: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
-fun formatarMoeda(valor: Double): String = formatoMoeda.format(valor)
+private fun formatoMoeda(): NumberFormat = NumberFormat.getCurrencyInstance(localePtBr)
+
+fun formatarMoeda(valor: Double): String = formatoMoeda().format(valor)
 
 fun formatarMoedaComSinal(valor: Double, tipo: TipoLancamento): String {
     val sinal = if (tipo == TipoLancamento.RECEITA) "+" else "-"
-    return sinal + formatoMoeda.format(abs(valor))
+    return sinal + formatoMoeda().format(abs(valor))
 }
 
 fun formatarData(data: LocalDate): String = data.format(formatoData)
+
+fun converterValor(texto: String): Double? {
+    val limpo = texto.trim().replace(" ", "")
+    if (limpo.isEmpty()) return null
+    val normalizado = if (limpo.contains(',')) {
+        limpo.replace(".", "").replace(',', '.')
+    } else {
+        limpo
+    }
+    return normalizado.toDoubleOrNull()
+}
